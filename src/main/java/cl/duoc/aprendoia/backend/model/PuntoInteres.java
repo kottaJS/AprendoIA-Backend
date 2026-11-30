@@ -41,7 +41,7 @@ public class PuntoInteres {
     private String selfieUri;
 
     @Column(length = 500)
-    private String urlVideo = "https://www.youtube.com/shorts/dQw4w9WgXcQ";
+    private String urlVideo = "https://www.youtube.com/watch?v=aircAruvnKk";
 
     @Column(length = 200)
     private String videoTitulo;

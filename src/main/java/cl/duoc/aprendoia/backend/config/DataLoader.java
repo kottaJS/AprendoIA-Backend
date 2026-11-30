@@ -24,7 +24,7 @@ public class DataLoader {
                 Usuario genCont = new Usuario("gencont@duocuc.cl", "Generador de Contenido", "GenCont", "123", "GenCont");
                 genCont.setPuntaje(300);
 
-                Usuario estudiante = new Usuario("estudiante@duocuc.cl", "Maxi Dinamarca", "Maxi", "123", "Cliente");
+                Usuario estudiante = new Usuario("estudiante@duocuc.cl", "Maximiliano Dinamarca", "Estudiante", "123", "Cliente");
                 estudiante.setPuntaje(120);
                 estudiante.setQrEncontrados(3);
 
