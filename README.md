@@ -79,15 +79,19 @@ El servidor quedará escuchando en `http://localhost:8080`.
 | **POST** | `/api/usuarios/login` | Iniciar sesión / Autenticación | `{"emailOrAlias": "...", "password": "..."}` |
 | **PUT** | `/api/usuarios/{id}/puntaje` | Sumar puntos al jugador | `{"puntosGanados": 20, "incrementoQr": true}` |
 | **PUT** | `/api/usuarios/{id}/perfil` | Modificar datos de perfil | JSON con campos a actualizar |
+| **PUT** | `/api/usuarios/recuperar-password` | Recuperar o restablecer contraseña | `{"emailOrAlias": "...", "nuevaPassword": "..."}` |
+| **GET** | `/api/usuarios/ranking` | Listar usuarios ordenados por puntaje | Ninguno |
+| **DELETE** | `/api/usuarios/{id}` | Eliminar usuario por ID | Ninguno |
 
 ---
 
 ## 🛡️ 4. Datos Iniciales Precargados (DataLoader)
 Al iniciar, el sistema precarga automáticamente:
-* **3 Usuarios**:
-  * `admin@duocuc.cl` / clave `123` (Admin)
-  * `gencont@duocuc.cl` / clave `123` (Generador de Contenido)
-  * `estudiante@duocuc.cl` / clave `123` (Cliente - Maxi Dinamarca)
+* **4 Usuarios (Roles con privilegios diferenciados)**:
+  * `admin@duocuc.cl` / alias `Admin` / clave `123` (Admin)
+  * `gencont@duocuc.cl` / alias `GenCont` / clave `123` (Generador de Contenido)
+  * `supervisor@duocuc.cl` / alias `Supervisor` / clave `123` (Supervisor / Guía)
+  * `estudiante@duocuc.cl` / alias `Estudiante` / clave `123` (Cliente - Maximiliano Dinamarca)
 * **6 Hitos Urbanos de Santiago**:
   * Palacio de La Moneda (Ética y Sociedad)
   * Plaza de Armas (Visión Artificial)

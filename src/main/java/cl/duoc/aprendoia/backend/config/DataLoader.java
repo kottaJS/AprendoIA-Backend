@@ -34,8 +34,12 @@ public class DataLoader {
                 estudiante.setPuntaje(120);
                 estudiante.setQrEncontrados(3);
 
-                usuarioRepo.saveAll(List.of(admin, genCont, estudiante));
-                System.out.println(">>> [DataLoader] Usuarios de prueba cargados exitosamente.");
+                Usuario supervisor = new Usuario("supervisor@duocuc.cl", "Guía CITT Santiago", "Supervisor", "123", "Supervisor");
+                supervisor.setPuntaje(250);
+                supervisor.setQrEncontrados(5);
+
+                usuarioRepo.saveAll(List.of(admin, genCont, estudiante, supervisor));
+                System.out.println(">>> [DataLoader] Usuarios de prueba (4 roles) cargados exitosamente.");
             }
 
             // 2. Cargar puntos de interes de Santiago si la tabla esta vacia

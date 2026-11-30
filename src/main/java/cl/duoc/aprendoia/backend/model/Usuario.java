@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "usuarios")
-public class Usuario {
+public class Usuario extends EntidadBase {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -138,5 +138,10 @@ public class Usuario {
 
     public void setQrEncontrados(Integer qrEncontrados) {
         this.qrEncontrados = qrEncontrados;
+    }
+
+    @Override
+    public String obtenerResumen() {
+        return nombre + " (" + rol + ") - " + puntaje + " pts";
     }
 }

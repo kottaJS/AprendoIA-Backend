@@ -24,6 +24,11 @@ public class UsuarioService {
     }
 
     @Transactional(readOnly = true)
+    public List<Usuario> obtenerRanking() {
+        return repository.findAllByOrderByPuntajeDesc();
+    }
+
+    @Transactional(readOnly = true)
     public Optional<Usuario> obtenerPorId(Long id) {
         return repository.findById(id);
     }
@@ -35,20 +40,23 @@ public class UsuarioService {
         return repository.save(usuario);
     }
 
+    private Optional<Usuario> buscarPorEmailOAlias(String emailOrAlias) {
+        String clave = emailOrAlias == null ? "" : emailOrAlias.trim();
+        Optional<Usuario> userOpt = repository.findByEmailIgnoreCase(clave);
+        return userOpt.isPresent() ? userOpt : repository.findByAliasIgnoreCase(clave);
+    }
+
     @Transactional(readOnly = true)
     public Optional<Usuario> autenticar(String emailOrAlias, String password) {
-        Optional<Usuario> userOpt = repository.findByEmailIgnoreCase(emailOrAlias.trim());
-        if (userOpt.isEmpty()) {
-            userOpt = repository.findByAliasIgnoreCase(emailOrAlias.trim());
-        }
+        return buscarPorEmailOAlias(emailOrAlias)
+                .filter(u -> u.getPassword().equals(password));
+    }
 
-        if (userOpt.isPresent()) {
-            Usuario u = userOpt.get();
-            if (u.getPassword().equals(password)) {
-                return Optional.of(u);
-            }
-        }
-        return Optional.empty();
+    public Optional<Usuario> recuperarPassword(String emailOrAlias, String nuevaPassword) {
+        return buscarPorEmailOAlias(emailOrAlias).map(u -> {
+            u.setPassword(nuevaPassword.trim());
+            return repository.save(u);
+        });
     }
 
     public Optional<Usuario> sumarPuntos(Long id, int puntosGanados, boolean sumaQr) {
@@ -70,5 +78,13 @@ public class UsuarioService {
             if (datos.getAvatar() != null) u.setAvatar(datos.getAvatar());
             return repository.save(u);
         });
+    }
+
+    public boolean eliminar(Long id) {
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return true;
+        }
+        return false;
     }
 }

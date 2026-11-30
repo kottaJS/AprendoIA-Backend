@@ -3,6 +3,7 @@ package cl.duoc.aprendoia.backend.controller;
 import cl.duoc.aprendoia.backend.dto.ActualizarPuntajeRequest;
 import cl.duoc.aprendoia.backend.dto.ApiResponse;
 import cl.duoc.aprendoia.backend.dto.LoginRequest;
+import cl.duoc.aprendoia.backend.dto.RecuperarPasswordRequest;
 import cl.duoc.aprendoia.backend.model.Usuario;
 import cl.duoc.aprendoia.backend.service.UsuarioService;
 import jakarta.validation.Valid;
@@ -30,6 +31,15 @@ public class UsuarioController {
     public ResponseEntity<ApiResponse<List<Usuario>>> listar() {
         List<Usuario> lista = service.obtenerTodos();
         return ResponseEntity.ok(ApiResponse.ok("Usuarios obtenidos exitosamente", lista));
+    }
+
+    /**
+     * GET /api/usuarios/ranking - Ranking ordenado por puntaje descendente
+     */
+    @GetMapping("/ranking")
+    public ResponseEntity<ApiResponse<List<Usuario>>> ranking() {
+        List<Usuario> ranking = service.obtenerRanking();
+        return ResponseEntity.ok(ApiResponse.ok("Ranking obtenido exitosamente", ranking));
     }
 
     /**
@@ -94,5 +104,30 @@ public class UsuarioController {
                 .map(u -> ResponseEntity.ok(ApiResponse.ok("Perfil actualizado exitosamente", u)))
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND)
                         .body(ApiResponse.error("No se encontró el usuario con ID: " + id)));
+    }
+
+    /**
+     * PUT /api/usuarios/recuperar-password - Recuperar o restablecer contraseña
+     */
+    @PutMapping("/recuperar-password")
+    public ResponseEntity<ApiResponse<Usuario>> recuperarPassword(
+            @Valid @RequestBody RecuperarPasswordRequest request) {
+
+        return service.recuperarPassword(request.getEmailOrAlias(), request.getNuevaPassword())
+                .map(u -> ResponseEntity.ok(ApiResponse.ok("Contraseña actualizada correctamente", u)))
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(ApiResponse.error("No se encontró ninguna cuenta asociada a ese correo o alias")));
+    }
+
+    /**
+     * DELETE /api/usuarios/{id} - Eliminar usuario (Admin)
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> eliminar(@PathVariable Long id) {
+        if (service.eliminar(id)) {
+            return ResponseEntity.ok(ApiResponse.ok("Usuario eliminado exitosamente", null));
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiResponse.error("No se encontró el usuario con ID: " + id));
     }
 }

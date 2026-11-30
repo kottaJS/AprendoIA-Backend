@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "puntos_interes")
-public class PuntoInteres {
+public class PuntoInteres extends EntidadBase {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -220,5 +220,10 @@ public class PuntoInteres {
 
     public void setVideoVisto(Boolean videoVisto) {
         this.videoVisto = videoVisto;
+    }
+
+    @Override
+    public String obtenerResumen() {
+        return nombre + " [" + comuna + "] - " + categoriaIA;
     }
 }

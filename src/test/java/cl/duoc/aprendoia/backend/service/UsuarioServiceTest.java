@@ -79,4 +79,24 @@ class UsuarioServiceTest {
         assertThrows(IllegalArgumentException.class, () -> service.registrar(nuevo));
         verify(repository, never()).save(any());
     }
+
+    @Test
+    @DisplayName("Debe actualizar contraseña al recuperar cuenta por email o alias")
+    void testRecuperarPasswordExitoso() {
+        when(repository.findByEmailIgnoreCase("estudiante@duocuc.cl")).thenReturn(Optional.of(usuarioPrueba));
+        when(repository.save(any(Usuario.class))).thenReturn(usuarioPrueba);
+
+        Optional<Usuario> res = service.recuperarPassword("estudiante@duocuc.cl", "nuevaClave99");
+
+        assertTrue(res.isPresent());
+        assertEquals("nuevaClave99", res.get().getPassword());
+    }
+
+    @Test
+    @DisplayName("Debe demostrar polimorfismo de EntidadBase en obtenerResumen")
+    void testPolimorfismoEntidadBase() {
+        String resumen = usuarioPrueba.obtenerResumen();
+        assertTrue(resumen.contains("Maximiliano"));
+        assertTrue(resumen.contains("Cliente"));
+    }
 }
