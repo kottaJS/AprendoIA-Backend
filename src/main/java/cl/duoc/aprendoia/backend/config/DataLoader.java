@@ -4,8 +4,7 @@ import cl.duoc.aprendoia.backend.model.PuntoInteres;
 import cl.duoc.aprendoia.backend.model.Usuario;
 import cl.duoc.aprendoia.backend.repository.PuntoInteresRepository;
 import cl.duoc.aprendoia.backend.repository.UsuarioRepository;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
+import jakarta.annotation.PostConstruct;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
@@ -13,11 +12,18 @@ import java.util.List;
 @Configuration
 public class DataLoader {
 
-    @Bean
-    public CommandLineRunner initData(PuntoInteresRepository puntoRepo, UsuarioRepository usuarioRepo) {
-        return args -> {
-            // 1. Cargar usuarios iniciales si la tabla esta vacia
-            if (usuarioRepo.count() == 0) {
+    private final PuntoInteresRepository puntoRepo;
+    private final UsuarioRepository usuarioRepo;
+
+    public DataLoader(PuntoInteresRepository puntoRepo, UsuarioRepository usuarioRepo) {
+        this.puntoRepo = puntoRepo;
+        this.usuarioRepo = usuarioRepo;
+    }
+
+    @PostConstruct
+    public void initData() {
+        // 1. Cargar usuarios iniciales antes de abrir el puerto HTTP 8080
+        if (usuarioRepo.count() == 0) {
                 Usuario admin = new Usuario("admin@duocuc.cl", "Administrador CITT", "Admin", "123", "Admin");
                 admin.setPuntaje(500);
 
@@ -115,6 +121,5 @@ public class DataLoader {
                 puntoRepo.saveAll(List.of(p1, p2, p3, p4, p5, p6));
                 System.out.println(">>> [DataLoader] Puntos de interes de Santiago cargados exitosamente.");
             }
-        };
     }
 }
