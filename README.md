@@ -2,6 +2,9 @@
 
 Arquitectura distribuida de microservicios en **Spring Boot 4.2.0** y **Spring Cloud 2026.0.0** para la plataforma educativa móvil **"Aprendo IA Jugando en Santiago"** (DSY1105 · Duoc UC, Sección 006D · Triskeledu SpA).
 
+* **App Móvil:** https://github.com/kottaJS/AprendoIA
+* **Tablero Trello (Público):** https://trello.com/b/D9Kg6ruR/aprendo-ia-jugando-en-santiago-dsy1105-006d
+
 ---
 
 ## 🏗️ 1. Arquitectura de Microservicios (4 Servicios Independientes)
