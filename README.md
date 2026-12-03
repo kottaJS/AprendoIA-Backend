@@ -96,3 +96,11 @@ java -Djava.net.preferIPv4Stack=true -jar api-gateway\target\api-gateway-1.0.0.j
   * `supervisor@duocuc.cl` (`Supervisor`)
   * `estudiante@duocuc.cl` (`Cliente`)
 * **6 Hitos de Santiago precargados (`puntos_db`):** La Moneda, Plaza de Armas, Parque Forestal, Sede Duoc UC CITT Alonso de Ovalle, Cerro Santa Lucía y Museo Nacional de Bellas Artes.
+
+---
+
+## 👥 5. Equipo, Repositorios y Trello
+* **Integrantes:** Maximiliano Dinamarca (`@kottaJS`), Matías Carrasco (`@matiascarrasco-gif`), Constanza Arellano (`@coniarellano04`).
+* **App Móvil Android:** https://github.com/kottaJS/AprendoIA
+* **Microservicios Spring Cloud:** https://github.com/kottaJS/AprendoIA-Backend
+* **Tablero Trello:** https://trello.com/b/D9Kg6ruR/aprendo-ia-jugando-en-santiago-dsy1105-006d
